@@ -1,263 +1,225 @@
-/* ---------------------------------------------------------------------------
-   andrewthorp.com — interactive terminal
-   vanilla CSS, no build step. themeable via [data-theme] on <html>/<body>.
---------------------------------------------------------------------------- */
-
 :root {
-  --bg: #0b1020;
-  --bg-2: #131a30;
-  --glow: 120, 190, 255;
-  --fg: #d7e0f5;
-  --dim: #7d89a8;
-  --accent: #6ee7b7;      /* green prompt */
-  --accent-2: #7cc4ff;    /* cyan links  */
-  --accent-3: #f7b955;    /* amber head  */
-  --red: #ff6b6b;
-  --pink: #ff8fd0;
-  --win: rgba(16, 22, 42, 0.82);
-  --win-border: rgba(140, 170, 230, 0.14);
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
+  --bg: #fbfbf9;
+  --fg: #1c1c1e;
+  --dim: #6b6b70;
+  --faint: #9a9aa0;
+  --rule: #e6e6e1;
+  --card: #ffffff;
+  --card-hover: #f4f4f0;
+  --link: #1f5fd1;
+  --green: #22a06b;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-body[data-theme="light"] {
-  --bg: #eef1f8;
-  --bg-2: #dfe5f3;
-  --glow: 90, 130, 210;
-  --fg: #1d2540;
-  --dim: #5b6684;
-  --accent: #0f9d63;
-  --accent-2: #1f6feb;
-  --accent-3: #b46a00;
-  --red: #d1435b;
-  --pink: #c43e9b;
-  --win: rgba(255, 255, 255, 0.86);
-  --win-border: rgba(30, 50, 90, 0.14);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --fg: #e8e8ea;
+    --dim: #a0a0a8;
+    --faint: #6e6e76;
+    --rule: #26272c;
+    --card: #17181b;
+    --card-hover: #1d1e22;
+    --link: #8ab4ff;
+    --green: #4cc38a;
+  }
 }
 
 * { box-sizing: border-box; }
 
-/* keep the `hidden` attribute authoritative over the display rules below */
-[hidden] { display: none !important; }
-
-html, body { height: 100%; }
-
 body {
   margin: 0;
-  font-family: var(--mono);
+  background: var(--bg);
   color: var(--fg);
-  background: linear-gradient(165deg, var(--bg), var(--bg-2));
-  background-attachment: fixed;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: clamp(0px, 3vw, 40px);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* window ---------------------------------------------------------------- */
-.window {
-  position: relative;
-  z-index: 1;
-  width: min(940px, 100%);
-  height: min(620px, 88dvh);
-  display: flex;
-  flex-direction: column;
-  background: var(--win);
-  border: 1px solid var(--win-border);
-  border-radius: 12px;
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: clamp(48px, 12vh, 112px) 24px 64px;
 }
 
-.titlebar {
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* header ------------------------------------------------------------- */
+.mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+
+.lede { margin: 0; color: var(--dim); }
+
+.meta {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--faint);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+.about { margin: 32px 0 0; }
+
+/* sections ----------------------------------------------------------- */
+section { margin-top: 56px; }
+
+h2 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  margin: 0 0 16px;
+}
+
+/* project cards ------------------------------------------------------ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 16px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  color: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover {
+  text-decoration: none;
+  background: var(--card-hover);
+  border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.card-id {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid var(--win-border);
-  user-select: none;
 }
-.lights { display: flex; gap: 8px; }
-.light {
-  width: 12px; height: 12px; border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.25) inset;
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);
 }
-.light.red { background: #ff5f57; }
-.light.yellow { background: #febc2e; }
-.light.green { background: #28c840; }
-.title {
-  flex: 1;
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.card-icon.pixel { image-rendering: pixelated; }
+.card-name { font-weight: 600; }
+.arrow {
+  color: var(--faint);
+  transition: color 0.15s ease, transform 0.15s ease;
 }
-.theme-toggle {
-  background: none; border: none; cursor: pointer;
-  color: var(--dim); font-size: 16px; line-height: 1;
-  padding: 2px 6px; border-radius: 6px;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-.theme-toggle:hover { color: var(--fg); background: rgba(255,255,255,0.06); }
-
-/* screen ---------------------------------------------------------------- */
-.screen {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 18px clamp(14px, 3vw, 26px) 22px;
-  font-size: clamp(12px, 1.3vw, 13.5px);
-  line-height: 1.6;
-  scroll-behavior: smooth;
-  outline: none;
-}
-.screen::-webkit-scrollbar { width: 10px; }
-.screen::-webkit-scrollbar-thumb {
-  background: rgba(var(--glow), 0.22); border-radius: 10px;
-  border: 3px solid transparent; background-clip: content-box;
-}
-
-.output > * { margin: 0; }
-.line { white-space: pre-wrap; word-break: break-word; }
-.spacer { height: 0.9em; }
-
-/* semantic text colors -------------------------------------------------- */
-.dim { color: var(--dim); }
-.accent { color: var(--accent); }
-.head { color: var(--accent-3); font-weight: 600; }
-.key { color: var(--pink); }
-.muted { color: var(--dim); font-style: italic; }
-
-a, .link {
-  color: var(--accent-2);
-  text-decoration: none;
-  border-bottom: 1px dashed rgba(124, 196, 255, 0.4);
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-a:hover, .link:hover {
-  border-bottom-color: var(--accent-2);
+.card:hover .arrow {
   color: var(--fg);
+  transform: translate(2px, -2px);
 }
-.external::after { content: " ↗"; color: var(--dim); font-size: 0.85em; }
+.card-desc {
+  color: var(--dim);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  flex: 1;
+}
+.card-url {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--faint);
+}
 
-/* the echoed command line in history */
-.cmd-echo .prompt-mini { color: var(--accent); }
-.cmd-echo .typed { color: var(--fg); }
-
-/* intro card ------------------------------------------------------------ */
-.info .row { display: flex; gap: 10px; }
-.info .label { color: var(--accent-2); min-width: 84px; }
-.info .head span:last-child { color: var(--accent-3); font-weight: 600; }
-
-/* prompt line ----------------------------------------------------------- */
-.prompt-line {
+/* work --------------------------------------------------------------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
 }
-.prompt { white-space: nowrap; }
-.p-user { color: var(--accent); }
-.p-sep { color: var(--dim); }
-.p-path { color: var(--accent-2); }
-.p-tip { color: var(--fg); padding-left: 4px; }
+.timeline li:first-child { border-top: 1px solid var(--rule); }
+.timeline a { font-weight: 500; }
+.role { color: var(--dim); flex: 1; }
+.years {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
 
-.input-wrap { position: relative; flex: 1; display: inline-flex; align-items: baseline; }
-#cmd {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--fg);
-  font: inherit;
-  caret-color: transparent; /* we draw our own block caret */
-  padding: 0;
-  min-width: 0;
-}
-.fakecaret {
-  position: absolute;
-  top: 0.1em;
-  width: 0.6em;
-  height: 1.15em;
-  background: var(--accent);
-  box-shadow: 0 0 12px rgba(110, 231, 183, 0.6);
-  animation: blink 1.05s steps(1) infinite;
-  pointer-events: none;
-}
-@keyframes blink { 50% { opacity: 0; } }
+/* interests ---------------------------------------------------------- */
+.interests p { margin: 0 0 12px; color: var(--dim); }
+.interests p:last-child { margin-bottom: 0; }
 
-/* suggestion chips ------------------------------------------------------ */
-.chips {
+/* footer ------------------------------------------------------------- */
+footer {
+  margin-top: 64px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 22px;
+  font-size: 0.9rem;
 }
-.chip {
-  font: inherit;
-  font-size: 0.86em;
-  color: var(--fg);
-  background: rgba(var(--glow), 0.10);
-  border: 1px solid var(--win-border);
-  border-radius: 999px;
-  padding: 4px 12px;
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
-}
-.chip:hover { background: rgba(var(--glow), 0.2); border-color: rgba(var(--glow), 0.4); }
-.chip:active { transform: translateY(1px); }
-.chip .k { color: var(--accent); }
+footer a { color: var(--dim); }
+footer a:hover { color: var(--fg); }
 
-/* typed-in caret while booting */
-.type-caret::after {
-  content: "▮";
-  color: var(--accent);
-  animation: blink 1.05s steps(1) infinite;
-  margin-left: 1px;
+/* entrance ----------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  main > * {
+    animation: rise 0.5s ease both;
+  }
+  main > *:nth-child(2) { animation-delay: 0.05s; }
+  main > *:nth-child(3) { animation-delay: 0.1s; }
+  main > *:nth-child(4) { animation-delay: 0.15s; }
+  main > *:nth-child(5) { animation-delay: 0.2s; }
+  main > *:nth-child(6) { animation-delay: 0.25s; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
-  .fakecaret, .type-caret::after { animation: none; }
-}
-
-@media (max-width: 560px) {
-  body { padding: 0; place-items: stretch; }
-  .window { height: 100dvh; border-radius: 0; border-left: none; border-right: none; }
-  /* 16px keeps iOS Safari from auto-zooming when the input is focused */
-  #cmd { font-size: 16px; }
-}
-
-/* fireworks overlay ----------------------------------------------------- */
-.fx-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-}
-
-/* simplified full-pane mode (`simplify` command) ------------------------ */
-body.simple {
-  padding: 0;
-  place-items: stretch;
-  background: var(--bg);
-}
-body.simple .window {
-  width: 100%;
-  height: 100dvh;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-}
-body.simple .titlebar { display: none; }
-body.simple .screen {
-  padding: clamp(18px, 5vw, 60px);
-  font-size: clamp(13px, 1.5vw, 15px);
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .role { display: none; }
 }

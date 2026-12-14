@@ -3,40 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andrew Thorp — ~/</title>
-    <meta name="description" content="Andrew Thorp — software engineer building things on the internet. Type a command to look around.">
-    <meta name="color-scheme" content="dark">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>Andrew Thorp</title>
+    <meta name="description" content="Andrew Thorp — software engineer in Nashville, TN, building things on the internet.">
+    <meta name="color-scheme" content="light dark">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▮</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231c1c1e%22/><text x=%2250%22 y=%2266%22 font-family=%22-apple-system,Helvetica,Arial,sans-serif%22 font-size=%2246%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22>AT</text></svg>">
 </head>
 <body>
-    <div class="window" role="application" aria-label="Interactive terminal">
-        <div class="titlebar">
-            <div class="lights" aria-hidden="true">
-                <span class="light red"></span>
-                <span class="light yellow"></span>
-                <span class="light green"></span>
+    <main>
+        <header>
+            <div class="mark" aria-hidden="true">AT</div>
+            <h1>Andrew Thorp</h1>
+            <p class="lede">Software engineer building things on the internet.</p>
+            <p class="meta"><span class="dot" aria-hidden="true"></span>Nashville, TN</p>
+        </header>
+
+        <p class="about">
+            I build internet infrastructure at <a href="https://meter.com">Meter</a>.
+            Before that I spent eight years at <a href="https://stripe.com">Stripe</a>
+            working on payments. On the side, I make small products I'd want to use myself.
+        </p>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="cards">
+                <a class="card" href="https://tryground.io">
+                    <span class="card-top">
+                        <span class="card-id"><img class="card-icon" src="images/ground.png" alt="" width="36" height="36"><span class="card-name">Ground</span></span>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </span>
+                    <span class="card-desc">AI-powered micro journaling for emotional well-being.</span>
+                    <span class="card-url">tryground.io</span>
+                </a>
+                <a class="card" href="https://rarequest.io">
+                    <span class="card-top">
+                        <span class="card-id"><img class="card-icon pixel" src="images/rarequest.png" alt="" width="36" height="36"><span class="card-name">Rarequest</span></span>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </span>
+                    <span class="card-desc">A daily trivia game where any right answer counts, and rarer answers score more.</span>
+                    <span class="card-url">rarequest.io</span>
+                </a>
             </div>
-            <div class="title">andrewthorp@ — ~</div>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
-        </div>
+        </section>
 
-        <div class="screen" id="screen" tabindex="0">
-            <div class="output" id="output"></div>
+        <section>
+            <h2>Work</h2>
+            <ul class="timeline">
+                <li>
+                    <a href="https://meter.com">Meter</a>
+                    <span class="role">Internet infrastructure</span>
+                    <span class="years">Now</span>
+                </li>
+                <li>
+                    <a href="https://stripe.com">Stripe</a>
+                    <span class="role">Payments</span>
+                    <span class="years">2012–2020</span>
+                </li>
+            </ul>
+        </section>
 
-            <div class="prompt-line" id="prompt-line" hidden>
-                <span class="prompt" aria-hidden="true"><span class="p-user">andrewthorp@</span><span class="p-sep">:</span><span class="p-path">~</span><span class="p-tip">$</span></span>
-                <span class="input-wrap">
-                    <input id="cmd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus enterkeyhint="go" aria-label="Command input" />
-                    <span class="fakecaret" id="fakecaret"></span>
-                </span>
+        <section>
+            <h2>Outside work</h2>
+            <div class="interests">
+                <p>Mostly, I'm a dad. Watching my kids grow up is the best thing I get to do.</p>
+                <p>
+                    I'm a Philly sports fan living in Nashville, which takes some commitment.
+                    Birds, Phillies, Sixers, Flyers, in that order.
+                </p>
+                <p>
+                    I still play <a href="https://www.darkageofcamelot.com">Dark Age of Camelot</a>,
+                    after all these years, and I'm not sorry. When I step away from screens,
+                    I'm at the gym, out for a run or on a long walk.
+                </p>
             </div>
+        </section>
 
-            <div class="chips" id="chips" hidden aria-label="Suggested commands"></div>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
+        <footer>
+            <a href="https://github.com/andrewpthorp">GitHub</a>
+            <a href="https://x.com/andrewpthorp">X</a>
+            <a href="https://instagram.com/andrewpthorp">Instagram</a>
+        </footer>
+    </main>
 </body>
 </html>
