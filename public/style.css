@@ -1,30 +1,21 @@
+/* Theme: follows the system by default; the toggle sets data-theme on <html>
+   to force light or dark. light-dark() picks a value based on color-scheme. */
 :root {
-  --bg: #fbfbf9;
-  --fg: #1c1c1e;
-  --dim: #6b6b70;
-  --faint: #9a9aa0;
-  --rule: #e6e6e1;
-  --card: #ffffff;
-  --card-hover: #f4f4f0;
-  --link: #1f5fd1;
-  --green: #22a06b;
+  color-scheme: light dark;
+  --bg: light-dark(#fbfbf9, #111214);
+  --fg: light-dark(#1c1c1e, #e8e8ea);
+  --dim: light-dark(#6b6b70, #a0a0a8);
+  --faint: light-dark(#9a9aa0, #6e6e76);
+  --rule: light-dark(#e6e6e1, #26272c);
+  --card: light-dark(#ffffff, #17181b);
+  --card-hover: light-dark(#f4f4f0, #1d1e22);
+  --link: light-dark(#1f5fd1, #8ab4ff);
+  --green: light-dark(#22a06b, #4cc38a);
   --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111214;
-    --fg: #e8e8ea;
-    --dim: #a0a0a8;
-    --faint: #6e6e76;
-    --rule: #26272c;
-    --card: #17181b;
-    --card-hover: #1d1e22;
-    --link: #8ab4ff;
-    --green: #4cc38a;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
@@ -51,6 +42,37 @@ a {
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* header ------------------------------------------------------------- */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover {
+  color: var(--fg);
+  background: var(--card-hover);
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+/* show the moon in light mode (click for dark), the sun in dark mode */
+.theme-toggle .sun { display: none; }
+:root[data-active="dark"] .theme-toggle .sun { display: block; }
+:root[data-active="dark"] .theme-toggle .moon { display: none; }
+
 .mark {
   width: 44px;
   height: 44px;
@@ -62,7 +84,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-weight: 600;
   font-size: 16px;
   letter-spacing: 0.02em;
-  margin-bottom: 24px;
 }
 
 h1 {

@@ -5,7 +5,7 @@ My personal website.
 ## About
 
 A simple one-page site: a short intro, side projects ([tryground.io](https://tryground.io),
-[rarequest.io](https://rarequest.io)), work, interests, and links. Plain HTML and CSS, no JavaScript.
+[rarequest.io](https://rarequest.io)), work, interests, and links. Plain HTML and CSS, plus a few lines of JavaScript for the light/dark toggle.
 
 ## Local Development
 

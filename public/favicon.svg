@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    rect { fill: #1c1c1e; }
+    text { fill: #fbfbf9; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #e8e8ea; }
+      text { fill: #111214; }
+    }
+  </style>
+  <rect width="100" height="100" rx="25"/>
+  <text x="50" y="50" dy="0.35em" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="600" letter-spacing="1">AT</text>
+</svg>
